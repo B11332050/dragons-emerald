@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>網頁設計 期末</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>龍涎香 Dragon's Emerald - 官方網站</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="loader">
+        <div class="loader-content">
+            <div class="loader-logo">龍涎香</div>
+            <div class="loader-bar"><span></span></div>
+        </div>
+    </div>
+
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>會員登入</h2>
+            <form id="login-form">
+                <div class="input-group">
+                    <label>電子信箱</label>
+                    <input type="email" placeholder="请输入您的 Email" required>
+                </div>
+                <div class="input-group">
+                    <label>密碼</label>
+                    <input type="password" placeholder="请输入密碼" required>
+                </div>
+                <button type="submit" class="btn-gold">登入</button>
+            </form>
+        </div>
+    </div>
+
+    <header class="main-header">
+        <div class="logo-area">
+            <span class="brand-title">龍涎香</span>
+        </div>
+        <nav class="nav-links">
+            <a href="#home" class="nav-item active" data-target="home-page">品牌主頁</a>
+            <a href="#about" class="nav-item" data-target="about-page">品牌故事</a>
+            <a href="#order" class="nav-item" data-target="order-page">產品訂購</a>
+        </nav>
+        <div class="header-actions">
+            <button id="login-trigger-btn" class="btn-outline">會員登入</button>
+        </div>
+    </header>
+
+    <main class="content-wrapper">
+        
+        <section id="home-page" class="page-section active">
+            <div class="hero-banner">
+                <div class="hero-overlay">
+                    <p class="hero-subtitle">宮廷御用 ── 點化舌尖的翡翠斑蘭</p>
+                    <h1 class="hero-title">龍涎流沙．凝香化意</h1>
+                    <p class="hero-desc">承襲東方古法，揉合南洋椰香與現代奢華視覺。每一顆龍涎翠玉，皆是匠心雕琢的藝術珍饈。</p>
+                    <button class="btn-gold" onclick="switchPage('order-page')">探索珍饈作品</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="about-page" class="page-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>品牌故事｜Brand Story</h2>
+                    <p>宮廷東方美學與神祕圖騰的味覺碰撞</p>
+                </div>
+                <div class="about-grid">
+                    <div class="about-text-card block-style">
+                        <h3>御用圖騰與龍涎傳奇</h3>
+                        <p>我們的品牌標誌，源自於古老東方的神龍圖騰。龍身盤繞、口銜寶珠，象徵著至高無上的尊貴與圓滿。相傳「龍涎」乃天降甘露之精華，我們以此為名，立志將宮廷糕點的尊榮體驗，透過每一顆流心傳遞給您。</p>
+                    </div>
+                    <div class="about-img-card block-style-logo">
+                        </div>
+                    <div class="about-img-card block-style-logotype">
+                        </div>
+                    <div class="about-text-card block-style">
+                        <h3>極致工藝的味覺美學</h3>
+                        <p>結合天然斑蘭葉、精緻竹炭與天然蝶豆花，我們打破傳統糕點的視覺界限。不僅在包裝上導入東方青花瓷藝與繁複的古典紋樣，更在內餡上下足功夫——從椰糖流心到鹹蛋黃金絲流沙，咬下的瞬間，便是奢華風味的全面爆發。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="order-page" class="page-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>珍饈訂購｜Order Online</h2>
+                    <p>嚴選天然頂級食材，新鮮手工現做</p>
+                </div>
+                
+                <div class="order-grid-layout">
+                    <div class="product-list-container">
+
+                        <div class="product-item-card" data-id="2" data-price="620">
+                            <div class="product-img-box block-style-2">
+                                <span class="badge">經典原創</span>
+                            </div>
+                            <div class="product-info">
+                                <h3>龍涎翠玉禮盒 ── 翡翠斑蘭椰糖款</h3>
+                                <p class="price">NT$ 620</p>
+                                <p class="desc">天然斑蘭葉揉製外皮 / 古法慢熬香醇椰糖流心 / 新鮮香蘭葉點綴</p>
+                                <div class="qty-control">
+                                    <button class="qty-btn minus">-</button>
+                                    <input type="number" value="0" min="0" class="qty-input" readonly>
+                                    <button class="qty-btn plus">+</button>
+                                </div>
+                            </div>
+                        </div>
+                      
+                        <div class="product-item-card" data-id="1" data-price="680">
+                            <div class="product-img-box block-style-1">
+                                <span class="badge">極致奢華</span>
+                            </div>
+                            <div class="product-info">
+                                <h3>龍涎翠玉禮盒 ── 玄黑爆漿流沙款</h3>
+                                <p class="price">NT$ 680 <span class="original-price">NT$ 800</span></p>
+                                <p class="desc">竹炭風味外皮 / 頂級鹹蛋黃金絲流沙餡 / 精緻手工南洋椰絲</p>
+                                <div class="qty-control">
+                                    <button class="qty-btn minus">-</button>
+                                    <input type="number" value="0" min="0" class="qty-input" readonly>
+                                    <button class="qty-btn plus">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-item-card" data-id="3" data-price="750">
+                            <div class="product-img-box block-style-3">
+                                <span class="badge">典藏限定</span>
+                            </div>
+                            <div class="product-info">
+                                <h3>龍涎翠玉禮盒 ── 青花秘境白巧款</h3>
+                                <p class="price">NT$ 750</p>
+                                <p class="desc">蝶豆花秘境渲染外皮 / 絲滑頂級白豆沙流心 / 青花瓷藝包裝</p>
+                                <div class="qty-control">
+                                    <button class="qty-btn minus">-</button>
+                                    <input type="number" value="0" min="0" class="qty-input" readonly>
+                                    <button class="qty-btn plus">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="cart-summary-panel">
+                        <h3>結帳明細訂單</h3>
+                        <div class="cart-items-list" id="cart-list">
+                            <p class="empty-msg">尚未選擇任何珍饈作品</p>
+                        </div>
+                        <hr>
+                        <div class="total-row">
+                            <span>總計金額：</span>
+                            <span id="grand-total" class="total-price">NT$ 0</span>
+                        </div>
+                        <button class="checkout-btn" id="checkout-action">確認送出訂單</button>
+                    </div>
+                </div> </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>© 2026 龍涎香 Dragon's Emerald 唐風南洋御點 版權所有</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>

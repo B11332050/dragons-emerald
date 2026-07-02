@@ -1,0 +1,282 @@
+/* ==========================================================================
+   1. 變數與基本設定 (Systemic Design)
+   ========================================================================== */
+:root {
+    --color-bg: #0d0d0d;
+    --color-surface: #1a1a1a;
+    --color-surface-light: #262626;
+    --color-primary: #2d6a4f;      /* 翡翠綠 */
+    --color-primary-dark: #1b4332;
+    --color-gold: #ee9b00;         /* 宮廷金 */
+    --color-gold-hover: #ca7e00;
+    --color-text: #e0e0e0;
+    --color-text-muted: #aaaaaa;
+    --font-family: 'Noto Serif TC', 'Georgia', serif;
+    --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-family);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* 容器基本設定 */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+}
+
+/* ==========================================================================
+   2. 加載動畫與會員登入 (Block / Flex)
+   ========================================================================== */
+#loader {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: var(--color-bg);
+    z-index: 9999;
+    display: flex; /* Flex 運用 */
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease;
+}
+.loader-content {
+    text-align: center;
+}
+.loader-logo {
+    font-size: 2.5rem;
+    color: var(--color-gold);
+    letter-spacing: 0.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: bold;
+}
+.loader-bar {
+    width: 180px; height: 2px;
+    background: var(--color-surface-light);
+    position: relative; overflow: hidden;
+}
+.loader-bar span {
+    display: block; height: 100%; width: 50%;
+    background: var(--color-gold);
+    position: absolute; left: -50%;
+    animation: loading 1.5s infinite linear;
+}
+@keyframes loading {
+    0% { left: -50%; }
+    100% { left: 100%; }
+}
+
+/* 登入彈窗 */
+.modal {
+    display: none;
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85); z-index: 2000;
+    justify-content: center; align-items: center;
+}
+.modal.active { display: flex; }
+.modal-content {
+    background: var(--color-surface);
+    padding: 3rem; border: 1px solid var(--color-gold);
+    width: 90%; max-width: 450px; position: relative;
+    border-radius: 4px;
+}
+.close-modal {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    font-size: 1.8rem; color: var(--color-text-muted); cursor: pointer;
+}
+.input-group {
+    margin-bottom: 1.5rem; display: block; /* Block 運用 */
+}
+.input-group label {
+    display: block; margin-bottom: 0.5rem; color: var(--color-gold);
+}
+.input-group input {
+    width: 100%; padding: 0.8rem; background: var(--color-bg);
+    border: 1px solid var(--color-surface-light); color: #fff;
+}
+
+/* ==========================================================================
+   3. 全域導覽列與按鈕 (Flex)
+   ========================================================================== */
+.main-header {
+    display: flex; /* Flex 運用 */
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4%;
+    background-color: rgba(26, 26, 26, 0.95);
+    border-bottom: 1px solid rgba(238, 155, 0, 0.2);
+    position: sticky; top: 0; z-index: 1000;
+}
+.brand-title {
+    font-size: 1.8rem; font-weight: bold; color: var(--color-gold); letter-spacing: 0.2rem;
+}
+.nav-links { display: flex; gap: 2.5rem; }
+.nav-item {
+    color: var(--color-text); text-decoration: none; font-size: 1rem;
+    position: relative; padding: 0.5rem 0; cursor: pointer;
+}
+.nav-item.active, .nav-item:hover { color: var(--color-gold); }
+
+/* 按鈕樣式 */
+.btn-gold {
+    background: var(--color-gold); color: #000; border: none;
+    padding: 0.8rem 2rem; font-weight: bold; cursor: pointer; transition: var(--transition-smooth);
+}
+.btn-gold:hover { background: var(--color-gold-hover); transform: translateY(-2px); }
+.btn-outline {
+    background: transparent; color: var(--color-gold); border: 1px solid var(--color-gold);
+    padding: 0.5rem 1.2rem; cursor: pointer; transition: var(--transition-smooth);
+}
+.btn-outline:hover { background: var(--color-gold); color: #000; }
+
+/* ==========================================================================
+   4. 網頁分頁切換機制 (Block)
+   ========================================================================== */
+.page-section { display: none; }
+.page-section.active { display: block; animation: fadeIn 0.6s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* 頁面一：品牌主頁 */
+.hero-banner {
+    height: calc(100vh - 85px);
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.85)), url(https://www.image2url.com/r2/default/images/1782915377536-65a53da7-2b7c-4a60-b44a-80eb71f16662.png) center/cover no-repeat;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+}
+.hero-overlay { max-width: 800px; padding: 2rem; }
+.hero-subtitle { color: var(--color-gold); font-size: 1.2rem; letter-spacing: 0.4rem; margin-bottom: 1rem; }
+.hero-title { font-size: 3.5rem; margin-bottom: 1.5rem; letter-spacing: 0.3rem; }
+.hero-desc { color: var(--color-text-muted); font-size: 1.1rem; margin-bottom: 2.5rem; }
+
+/* 頁面二：品牌故事 (Grid 運用) */
+.section-header { text-align: center; margin-bottom: 4rem; }
+.section-header h2 { font-size: 2.2rem; color: var(--color-gold); margin-bottom: 0.5rem; }
+.section-header p { color: var(--color-text-muted); }
+
+.about-grid {
+    display: grid; /* Grid 運用 */
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+.about-text-card {
+    background: var(--color-surface); padding: 3rem;
+    display: flex; flex-direction: column; justify-content: center;
+    border-left: 4px solid var(--color-primary);
+}
+.about-text-card h3 { color: var(--color-gold); margin-bottom: 1rem; }
+.about-img-card { min-height: 300px; background-size: cover; background-position: center; filter: grayscale(20%); }
+
+/* 帶入上傳的圖片資產作背景 */
+.block-style-logo { background-image: url(https://www.image2url.com/r2/default/images/1782915221962-35b0c68d-b5f5-4e08-ba95-dd43ab6c90dd.png); background-color: var(--color-surface); background-size: contain; background-repeat: no-repeat; }
+.block-style-logotype { background-image: url(https://www.image2url.com/r2/default/images/1782969131086-476767df-17b3-46a9-b7d7-aa40887cf687.png); background-color: #1a1a1a; background-size: contain; background-repeat: no-repeat; }
+
+/* ==========================================================================
+   5. 頁面三：產品訂購與購物車 (Grid & Flex)
+   ========================================================================== */
+.order-grid-layout {
+    display: grid; /* Grid 運用 */
+    grid-template-columns: 1fr 380px;
+    gap: 3rem;
+    align-items: start;
+}
+
+/* 規定格式的卡片設計 */
+.product-item-card {
+    display: flex; /* Flex 運用 */
+    background: var(--color-surface);
+    margin-bottom: 2rem;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: var(--transition-smooth);
+}
+.product-item-card:hover {
+    transform: translateX(5px);
+    border-color: rgba(238, 155, 0, 0.4);
+}
+
+/* 產品卡片圖片區 (可在此代入 Black.jpg / Green.jpg / Blue.jpg) */
+.product-img-box {
+    width: 240px; min-height: 200px;
+    position: relative;
+    background-size: cover; background-position: center;
+}
+.block-style-1 { background-image: url(https://www.image2url.com/r2/default/images/1782915090868-2f0c9482-6a04-46c4-b278-03aa77af35fd.png); }
+.block-style-2 { background-image: url(https://www.image2url.com/r2/default/images/1782914864190-d41452ef-691d-40fa-9a7a-6f1a9b28d20f.png); }
+.block-style-3 { background-image: url(https://www.image2url.com/r2/default/images/1782915144774-df17b9d4-8d3b-47e2-a49f-913e1f0386dc.png); }
+
+.badge {
+    position: absolute; top: 10px; left: 10px;
+    background: var(--color-gold); color: #000;
+    padding: 0.2rem 0.6rem; font-size: 0.75rem; font-weight: bold;
+}
+
+.product-info {
+    padding: 2rem; flex: 1;
+    display: flex; flex-direction: column; justify-content: space-between;
+}
+.product-info h3 { font-size: 1.3rem; margin-bottom: 0.5rem; color: #fff; }
+.price { color: var(--color-gold); font-size: 1.2rem; font-weight: bold; margin-bottom: 0.5rem; }
+.original-price { font-size: 0.9rem; text-decoration: line-through; color: var(--color-text-muted); margin-left: 0.5rem; }
+.desc { color: var(--color-text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+
+/* 數量控制器 */
+.qty-control { display: flex; align-items: center; gap: 0.5rem; }
+.qty-btn {
+    width: 32px; height: 32px; background: var(--color-surface-light);
+    border: none; color: #fff; font-size: 1.2rem; cursor: pointer;
+}
+.qty-btn:hover { background: var(--color-gold); color: #000; }
+.qty-input {
+    width: 50px; text-align: center; background: transparent;
+    border: 1px solid var(--color-surface-light); color: #fff; height: 32px;
+}
+
+/* 結帳明細面板 */
+.cart-summary-panel {
+    background: var(--color-surface); padding: 2rem;
+    border: 1px solid var(--color-primary); position: sticky; top: 120px;
+}
+.cart-summary-panel h3 { color: var(--color-gold); margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--color-surface-light); }
+.cart-items-list { min-height: 100px; margin-bottom: 1.5rem; }
+.empty-msg { color: var(--color-text-muted); font-size: 0.9rem; text-align: center; padding-top: 2rem; }
+.cart-item-row { display: flex; justify-content: space-between; margin-bottom: 0.8rem; font-size: 0.9rem; }
+
+.total-row { display: flex; justify-content: space-between; font-weight: bold; font-size: 1.2rem; margin: 1.5rem 0; }
+.total-price { color: var(--color-gold); }
+.checkout-btn {
+    width: 100%; background: var(--color-primary); color: #fff; border: none;
+    padding: 1rem; font-weight: bold; cursor: pointer; transition: var(--transition-smooth);
+}
+.checkout-btn:hover { background: var(--color-primary-dark); }
+
+/* 頁尾 */
+.main-footer { text-align: center; padding: 2rem; background: #000; color: var(--color-text-muted); font-size: 0.85rem; border-top: 1px solid var(--color-surface); }
+
+/* ==========================================================================
+   6. 響應式設計 (RWD 斷點處理)
+   ========================================================================== */
+/* 手機版排版 (約 375px 至 768px 以下適用) */
+@media (max-width: 768px) {
+    .main-header { flex-direction: column; gap: 1rem; padding: 1rem; }
+    .nav-links { gap: 1.2rem; }
+    
+    .hero-title { font-size: 2.2rem; }
+    
+    /* 故事牆降為單欄 */
+    .about-grid { grid-template-columns: 1fr; }
+    .about-img-card { min-height: 200px; }
+    
+    /* 訂購頁降為單欄 */
+    .order-grid-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .product-item-card { flex-direction: column; }
+    .product-img-box { width: 100%; height: 200px; }
+    
+    .cart-summary-panel { position: static; }
+}
